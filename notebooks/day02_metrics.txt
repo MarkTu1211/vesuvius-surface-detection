@@ -1,0 +1,39 @@
+# Day02: IoU & Dice implementation demo
+import numpy as np
+import matplotlib.pyplot as plt
+
+def compute_iou(pred, gt, eps=1e-7):
+    pred = (pred > 0.5).astype(np.uint8)
+    gt = (gt > 0.5).astype(np.uint8)
+    inter = (pred & gt).sum()
+    union = (pred | gt).sum()
+    if union == 0:
+        return 1.0 if inter == 0 else 0.0
+    return inter / (union + eps)
+
+def compute_dice(pred, gt, eps=1e-7):
+    pred = (pred > 0.5).astype(np.uint8)
+    gt = (gt > 0.5).astype(np.uint8)
+    inter = (pred & gt).sum()
+    denom = pred.sum() + gt.sum()
+    if denom == 0:
+        return 1.0 if inter == 0 else 0.0
+    return (2*inter) / (denom + eps)
+
+# simple test
+gt = np.zeros((128,128), dtype=np.uint8)
+gt[30:80, 30:80] = 1
+pred = np.zeros_like(gt)
+pred[40:90, 40:90] = 1
+
+print("IoU:", compute_iou(pred, gt))
+print("Dice:", compute_dice(pred, gt))
+
+# visualize
+fig, axs = plt.subplots(1,3,figsize=(9,3))
+axs[0].imshow(gt, cmap='gray'); axs[0].set_title('GT')
+axs[1].imshow(pred, cmap='gray'); axs[1].set_title('Pred')
+axs[2].imshow(gt^pred, cmap='hot'); axs[2].set_title('XOR (diff)')
+for a in axs: a.axis('off')
+plt.show()
+
