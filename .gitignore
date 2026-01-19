@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.env/
+.venv/
+venv/
+.env.local
+
+# Jupyter
+.ipynb_checkpoints/
+.notebook_cache/
+
+# Data & outputs
+/data/
+outputs/
+logs/
+checkpoints/
+
+# OS/IDE
+.DS_Store
+Thumbs.db
+.vscode/
